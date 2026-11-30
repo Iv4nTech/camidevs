@@ -4,7 +4,7 @@ from django.contrib.auth.mixins import LoginRequiredMixin
 from django.db.models import Prefetch
 from django.shortcuts import render, redirect
 from django.views.generic import ListView
-
+from django.contrib.auth.views import LoginView
 from pedidos.models import LineaPedido
 
 from .forms import RegistroForm
@@ -36,3 +36,10 @@ class PerfilView(LoginRequiredMixin, ListView):
                 Prefetch('lineas', queryset=LineaPedido.objects.select_related('variante__producto'))
             )
         )
+
+class EntrarView(LoginView):
+    def form_valid(self, form):
+        respuesta = super().form_valid(form)
+        if not self.request.POST.get('recordarme'):
+            self.request.session.set_expiry(0)
+        return respuesta

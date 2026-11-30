@@ -72,6 +72,19 @@
         </div>
     </section>
 
+        {% if vistos %}
+    <section>
+        <div class="seccion-header">
+            <h2 class="seccion-titulo">Vistos recientemente</h2>
+        </div>
+        <div class="productos-grid">
+        {% for producto in vistos %}
+            {% include 'catalogo/componentes.html#producto_card' %}
+        {% endfor %}
+        </div>
+    </section>
+    {% endif %}
+
     <!-- Productos -->
         <section id="productos">
         <div class="seccion-header">

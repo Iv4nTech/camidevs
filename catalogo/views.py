@@ -16,13 +16,10 @@ class InicioView(ListView):
     def get_context_data(self, **kwargs):
         context = super().get_context_data(**kwargs)
         context['categorias'] = Categoria.objects.all()
+        ids = self.request.session.get('vistos', [])
+        productos = Producto.objects.filter(activo=True).in_bulk(ids)
+        context['vistos'] = [productos[pk] for pk in ids if pk in productos]
         return context
-
-
-class DetalleProductoView(DetailView):
-    queryset = Producto.objects.filter(activo=True)
-    template_name = 'catalogo/detalle_producto.html'
-
 
 class ContactoView(CreateView):
     form_class = ContactoForm
@@ -71,3 +68,16 @@ class BuscarView(ListView):
 class TarjetaProductoView(DetailView):
     queryset = Producto.objects.filter(activo=True)
     template_name = 'catalogo/componentes.html#producto_card'
+
+class DetalleProductoView(DetailView):
+    queryset = Producto.objects.filter(activo=True)
+    template_name = 'catalogo/detalle_producto.html'
+
+    def get(self, request, *args, **kwargs):
+        respuesta = super().get(request, *args, **kwargs)
+        vistos = request.session.get('vistos', [])
+        if self.object.pk in vistos:
+            vistos.remove(self.object.pk)
+        vistos.insert(0, self.object.pk)
+        request.session['vistos'] = vistos[:4]
+        return respuesta

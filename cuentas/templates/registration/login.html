@@ -10,6 +10,7 @@
     <form method="post">
         {% csrf_token %}
         {{ form }}
+        <label><input type="checkbox" name="recordarme"> Recordarme</label>
         <input type="hidden" name="next" value="{{ next }}">
         <button type="submit">Entrar</button>
     </form>

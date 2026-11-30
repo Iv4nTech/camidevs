@@ -18,10 +18,12 @@ from django.contrib import admin
 from django.urls import path, include
 from django.conf import settings
 from django.conf.urls.static import static
+from cuentas.views import EntrarView
 
 urlpatterns = [
     path('admin/', admin.site.urls),
     path('', include('catalogo.urls')),
+    path('login/', EntrarView.as_view(), name='entrar'),
     path('', include('django.contrib.auth.urls')),
     path('', include('cuentas.urls')),
     
