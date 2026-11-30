@@ -67,3 +67,7 @@ class BuscarView(ListView):
             productos = productos.filter(variantes__color__icontains=color).distinct()
 
         return productos.select_related('categoria')
+
+class TarjetaProductoView(DetailView):
+    queryset = Producto.objects.filter(activo=True)
+    template_name = 'catalogo/componentes.html#producto_card'

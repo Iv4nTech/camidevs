@@ -1,24 +1,93 @@
 {% extends 'catalogo/base.html' %}
-
+{% load static %}
 {% block titulo %}Inicio — CamiDevs{% endblock %}
 
 {% block contenido %}
-    <h2>Categorías</h2>
-    <ul>
-    {% for categoria in categorias %}
-        <li>{{ categoria.nombre }}</li>
-    {% empty %}
-        <li>No hay categorías todavía.</li>
-    {% endfor %}
-    </ul>
 
-    <h2>Productos</h2>
-    {% for producto in productos %}
-        <a href="{% url 'catalogo:detalle_producto' pk=producto.id %}">
-            <p>{{ producto.nombre }}</p>
-            <p>{{ producto.precio }} €</p>
-        </a>
-    {% empty %}
-        <p>No hay productos todavía.</p>
-    {% endfor %}
+    <!-- Hero -->
+    <section class="hero">
+        <div class="hero-stack">
+            <div class="hero-outline">DEVELOPERS</div>
+            <h1 class="hero-titulo">
+                Camisetas<br>
+                para <span>devs</span>
+            </h1>
+            <span class="hero-script">desde 2026</span>
+        </div>
+        <p class="hero-subtitulo">Código en el pecho. Estilo en el resto.</p>
+        <a href="#productos" class="btn btn-primary">Ver productos</a>
+    </section>
+
+    <!-- Novedades (carrusel) -->
+    <section class="novedades" aria-label="Últimas novedades">
+        <div class="novedades-header">
+            <div class="seccion-header">
+                <h2 class="seccion-titulo">Novedades</h2>
+                <span class="seccion-script">recién salido</span>
+            </div>
+            <div class="carrusel-controles">
+                <button class="carrusel-flecha" data-dir="-1" aria-label="Anterior">&larr;</button>
+                <button class="carrusel-flecha" data-dir="1" aria-label="Siguiente">&rarr;</button>
+            </div>
+        </div>
+
+        <div class="carrusel">
+            <div class="carrusel-track">
+                <article class="carrusel-slide">
+                    <span class="slide-tag">Nuevo drop</span>
+                    <h3 class="slide-titulo">Colección <span>404</span></h3>
+                    <p class="slide-texto">Camisetas para cuando no encuentras el bug. Edición limitada.</p>
+                    <a href="#productos" class="btn btn-primary">Ver colección</a>
+                </article>
+                <article class="carrusel-slide">
+                    <span class="slide-tag">Oferta</span>
+                    <h3 class="slide-titulo">-20% en <span>sudaderas</span></h3>
+                    <p class="slide-texto">Solo esta semana. Perfectas para el aire acondicionado de la oficina.</p>
+                    <a href="#productos" class="btn btn-primary">Aprovechar</a>
+                </article>
+                <article class="carrusel-slide">
+                    <span class="slide-tag">Vuelve</span>
+                    <h3 class="slide-titulo">git push <span>--force</span></h3>
+                    <p class="slide-texto">La camiseta más pedida vuelve a estar en stock en todas las tallas.</p>
+                    <a href="#productos" class="btn btn-primary">Comprar</a>
+                </article>
+            </div>
+        </div>
+
+        <div class="carrusel-puntos"></div>
+    </section>
+
+    <!-- Categorías -->
+    <section>
+        <div class="seccion-header">
+            <h2 class="seccion-titulo">Categorías</h2>
+            <span class="seccion-script">todos los estilos</span>
+        </div>
+        <div class="categorias-lista">
+        {% for categoria in categorias %}
+            <a href="#" class="categoria-tag">{{ categoria.nombre }}</a>
+        {% empty %}
+            <p>No hay categorías todavía.</p>
+        {% endfor %}
+        </div>
+    </section>
+
+    <!-- Productos -->
+        <section id="productos">
+        <div class="seccion-header">
+            <h2 class="seccion-titulo">Productos</h2>
+            <span class="seccion-script">lo último</span>
+        </div>
+        <div class="productos-grid">
+        {% for producto in productos %}
+                {% include 'catalogo/componentes.html#producto_card' %}
+        {% empty %}
+            <p>No hay productos todavía.</p>
+        {% endfor %}
+        </div>
+    </section>
+
+{% endblock %}
+{% block scripts %}
+    <script src="{% static 'catalogo/js/carrusel.js' %}"></script>
 {% endblock %}

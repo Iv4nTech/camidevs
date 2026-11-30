@@ -3,25 +3,50 @@
 {% block titulo %}{{ producto.nombre }} — CamiDevs{% endblock %}
 
 {% block contenido %}
-    <p>{{ producto.categoria }}</p>
-    <h1>{{ producto.nombre }}</h1>
-    <p>{{ producto.precio }} €</p>
-    <p>{{ producto.descripcion|default:"Sin descripción." }}</p>
+    <div class="detalle-grid">
 
-    <p>
-    {% for etiqueta in producto.etiquetas.all %}
-        #{{ etiqueta.nombre }}
-    {% endfor %}
-    </p>
+        <div>
+            {% if producto.imagen %}
+                <img src="{{ producto.imagen.url }}" alt="{{ producto.nombre }}" class="detalle-img">
+            {% else %}
+                <div class="detalle-img"></div>
+            {% endif %}
+        </div>
 
-    <h2>Tallas y colores</h2>
-    <ul>
-    {% for variante in producto.variantes.all %}
-        <li>{{ variante.get_talla_display }} · {{ variante.color }} — {{ variante.stock }} en stock</li>
-    {% empty %}
-        <li>Agotado.</li>
-    {% endfor %}
-    </ul>
+        <div class="detalle-info">
+            <p class="detalle-categoria">{{ producto.categoria }}</p>
 
-    <a href="{% url 'catalogo:inicio' %}">Volver</a>
+            <div class="detalle-nombre-wrap">
+                <div class="detalle-nombre-outline">{{ producto.nombre }}</div>
+                <h1 class="detalle-nombre">{{ producto.nombre }}</h1>
+            </div>
+
+            <p class="detalle-precio">{{ producto.precio }} €</p>
+
+            <p class="detalle-descripcion">{{ producto.descripcion|default:"Sin descripción." }}</p>
+
+            <div class="categorias-lista">
+            {% for etiqueta in producto.etiquetas.all %}
+                <span class="categoria-tag">#{{ etiqueta.nombre }}</span>
+            {% endfor %}
+            </div>
+
+            <div>
+                <p class="seccion-titulo" style="font-size:1rem; margin-bottom:10px;">Tallas y colores</p>
+                <div class="detalle-tallas">
+                {% for variante in producto.variantes.all %}
+                    <button type="button" class="talla-btn">{{ variante.get_talla_display }} · {{ variante.color }}</button>
+                {% empty %}
+                    <p>Agotado.</p>
+                {% endfor %}
+                </div>
+            </div>
+
+            <div style="display:flex; gap:12px; margin-top:8px;">
+                <button type="button" class="btn btn-primary">Añadir al carrito</button>
+                <a href="{% url 'catalogo:inicio' %}" class="btn btn-outline">Volver</a>
+            </div>
+        </div>
+
+    </div>
 {% endblock %}

@@ -1,38 +1,67 @@
+{% load static %}
 <!DOCTYPE html>
 <html lang="es">
 <head>
     <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>{% block titulo %}CamiDevs{% endblock %}</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Permanent+Marker&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="{% static 'css/styles.css' %}">
 </head>
 <body>
     <nav>
-        <a href="{% url 'catalogo:inicio' %}">CamiDevs</a>
-        <a href="{% url 'catalogo:contacto' %}">Contacto</a>
-        <a href="{% url 'catalogo:buscar' %}">Buscar</a>
-        {% if perms.catalogo.view_consulta %}
-            <a href="{% url 'catalogo:consultas_pendientes' %}">Consultas</a>
-        {% endif %}
-        {% if user.is_authenticated %}
-            <span>Hola, {{ user.username }}</span>
-            <form method="post" action="{% url 'logout' %}">
-                {% csrf_token %}
-                <button type="submit">Cerrar sesión</button>
-            </form>
-            <a href="{% url 'cuentas:perfil' %}">Mi cuenta</a>
-            {% else %}
-            <a href="{% url 'login' %}">Iniciar sesión</a>
-            <a href="{% url 'cuentas:registro' %}">Crear cuenta</a>
-        {% endif %}
+        <div class="container nav-inner">
+            <a href="{% url 'catalogo:inicio' %}" class="nav-logo">Cami<span>Devs</span></a>
+            <ul class="nav-links">
+                <li><a href="{% url 'catalogo:inicio' %}">Inicio</a></li>
+                <li><a href="{% url 'catalogo:buscar' %}">Productos</a></li>
+                <li><a href="{% url 'catalogo:contacto' %}">Contacto</a></li>
+                {% if perms.catalogo.view_consulta %}
+                    <li><a href="{% url 'catalogo:consultas_pendientes' %}">Consultas</a></li>
+                {% endif %}
+                {% if user.is_authenticated %}
+                    <li><a href="{% url 'cuentas:perfil' %}">Mi cuenta</a></li>
+                    <li>
+                        <form method="post" action="{% url 'logout' %}">
+                            {% csrf_token %}
+                            <button type="submit">Cerrar sesión</button>
+                        </form>
+                    </li>
+                {% else %}
+                    <li><a href="{% url 'login' %}">Iniciar sesión</a></li>
+                    <li><a href="{% url 'cuentas:registro' %}">Crear cuenta</a></li>
+                {% endif %}
+            </ul>
+        </div>
     </nav>
+
     {% if messages %}
         <ul class="mensajes">
-    {% for message in messages %}
+        {% for message in messages %}
             <li class="{{ message.tags }}">{{ message }}</li>
-    {% endfor %}
+        {% endfor %}
         </ul>
     {% endif %}
+
     <main>
-        {% block contenido %}{% endblock %}
+        <div class="container">
+            {% block contenido %}{% endblock %}
+        </div>
     </main>
+
+    <footer>
+        <div class="container footer-inner">
+            <p class="footer-copy">© 2026 CamiDevs.</p>
+            <ul class="footer-links">
+                <li><a href="{% url 'catalogo:aviso_legal' %}">Aviso legal</a></li>
+                <li><a href="{% url 'catalogo:privacidad' %}">Privacidad</a></li>
+                <li><a href="{% url 'catalogo:contacto' %}">Contacto</a></li>
+            </ul>
+        </div>
+    </footer>
+
+    {% block scripts %}{% endblock %}
 </body>
 </html>

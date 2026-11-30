@@ -1,0 +1,15 @@
+{% partialdef producto_card %}
+<a href="{% url 'catalogo:detalle_producto' pk=producto.pk %}" class="producto-card">
+    <span class="producto-card-num">{{ forloop.counter|stringformat:'02d' }}</span>
+    {% if producto.imagen %}
+        <img src="{{ producto.imagen.url }}" alt="{{ producto.nombre }}" class="producto-card-img">
+    {% else %}
+        <div class="producto-card-img"></div>
+    {% endif %}
+    <div class="producto-card-body">
+        <p class="producto-card-nombre">{{ producto.nombre }}</p>
+        <p class="producto-card-precio">{{ producto.precio }} €</p>
+    </div>
+</a>
+{% endpartialdef %}
+

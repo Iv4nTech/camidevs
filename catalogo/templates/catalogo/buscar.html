@@ -2,6 +2,20 @@
 
 {% block titulo %}Buscar — CamiDevs{% endblock %}
 
+{% partialdef paginacion %}
+        {% if is_paginated %}
+            <div class="paginacion">
+                {% if page_obj.has_previous %}
+                    <a href="{% querystring page=page_obj.previous_page_number %}" class="btn btn-outline">Anterior</a>
+                {% endif %}
+                <span>Página {{ page_obj.number }} de {{ paginator.num_pages }}</span>
+                {% if page_obj.has_next %}
+                    <a href="{% querystring page=page_obj.next_page_number %}" class="btn btn-outline">Siguiente</a>
+                {% endif %}
+            </div>
+        {% endif %}
+{% endpartialdef %}
+
 {% block contenido %}
     <h1>Buscar</h1>
 
@@ -11,25 +25,15 @@
         <button type="submit">Buscar</button>
     </form>
 
-    <ul>
-    {% for producto in productos %}
-        <li>
-            <a href="{% url 'catalogo:detalle_producto' producto.id %}">{{ producto.nombre }}</a>
-            — {{ producto.categoria }}
-        </li>
+        {% partial paginacion %}
+
+       <div class="productos-grid">
+        {% for producto in productos %}
+            {% include 'catalogo/componentes.html#producto_card' %}
         {% empty %}
-        <li>No hay productos con esa búsqueda.</li>
+            <p>No se encontraron productos.</p>
         {% endfor %}
-    </ul>
-    {% if is_paginated %}
-   <div class="paginacion">
-       {% if page_obj.has_previous %}
-           <a href="{% querystring page=page_obj.previous_page_number %}">Anterior</a>
-       {% endif %}
-       <span>Página {{ page_obj.number }} de {{ paginator.num_pages }}</span>
-       {% if page_obj.has_next %}
-           <a href="{% querystring page=page_obj.next_page_number %}">Siguiente</a>
-       {% endif %}
-   </div>
-{% endif %}
+    </div>
+  
+        {% partial paginacion %}
 {% endblock %}

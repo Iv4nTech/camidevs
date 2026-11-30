@@ -27,6 +27,7 @@ class Producto(models.Model):
     activo = models.BooleanField(default=True)
     creado = models.DateTimeField(auto_now_add=True)
     etiquetas = models.ManyToManyField(Etiqueta, related_name='productos', blank=True)
+    imagen = models.ImageField(upload_to='productos/', blank=True)
 
     class Meta:
         ordering = ['-creado']

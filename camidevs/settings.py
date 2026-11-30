@@ -25,7 +25,7 @@ SECRET_KEY = 'django-insecure-fcluy9vkc1*d#nldvuqxxu87_m$@(rkxn*iotb^ea0g!a@!o9^
 # SECURITY WARNING: don't run with debug turned on in production!
 DEBUG = True
 
-ALLOWED_HOSTS = []
+ALLOWED_HOSTS = ['localhost', '127.0.0.1']
 
 
 # Application definition
@@ -134,3 +134,11 @@ DEFAULT_FROM_EMAIL = 'web@camidevs.com'
 LOGIN_REDIRECT_URL = 'catalogo:inicio'
 LOGOUT_REDIRECT_URL = 'catalogo:inicio'
 LOGIN_URL = 'login'
+
+STATIC_URL = 'static/'
+STATICFILES_DIRS = [BASE_DIR / 'static']
+
+STATIC_ROOT = BASE_DIR / 'staticfiles'
+
+MEDIA_URL = 'media/'
+MEDIA_ROOT = BASE_DIR / 'media'
