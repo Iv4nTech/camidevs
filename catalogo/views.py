@@ -3,9 +3,11 @@ from django.contrib.auth.mixins import PermissionRequiredMixin
 from django.core.mail import send_mail
 from django.urls import reverse_lazy
 from django.views.generic import CreateView, DetailView, ListView
+from rest_framework import mixins, viewsets
 
 from .forms import ContactoForm
 from .models import Categoria, Consulta, Producto
+from .serializers import ConsultaSerializer, ProductoSerializer
 
 
 class InicioView(ListView):
@@ -81,3 +83,17 @@ class DetalleProductoView(DetailView):
         vistos.insert(0, self.object.pk)
         request.session['vistos'] = vistos[:4]
         return respuesta
+
+
+class ProductoViewSet(viewsets.ReadOnlyModelViewSet):
+    queryset = (
+        Producto.objects.filter(activo=True)
+        .select_related('categoria')
+        .prefetch_related('etiquetas', 'variantes')
+    )
+    serializer_class = ProductoSerializer
+
+
+class ConsultaViewSet(mixins.CreateModelMixin, viewsets.GenericViewSet):
+    queryset = Consulta.objects.all()
+    serializer_class = ConsultaSerializer

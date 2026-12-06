@@ -20,11 +20,19 @@ from django.conf import settings
 from django.conf.urls.static import static
 from cuentas.views import EntrarView
 
+from rest_framework.routers import DefaultRouter
+
+from catalogo.views import ConsultaViewSet, ProductoViewSet
+
+router = DefaultRouter()
+router.register('productos', ProductoViewSet)
+router.register('consultas', ConsultaViewSet)
+
 urlpatterns = [
     path('admin/', admin.site.urls),
     path('', include('catalogo.urls')),
     path('login/', EntrarView.as_view(), name='entrar'),
+    path('api/', include(router.urls)),
     path('', include('django.contrib.auth.urls')),
     path('', include('cuentas.urls')),
-    
 ]  + static(settings.MEDIA_URL, document_root=settings.MEDIA_ROOT)
