@@ -18,20 +18,27 @@ from django.contrib import admin
 from django.urls import path, include
 from django.conf import settings
 from django.conf.urls.static import static
-from cuentas.views import EntrarView
+from cuentas.views import DireccionEnvioViewSet, EntrarView
 
 from rest_framework.routers import DefaultRouter
 
 from catalogo.views import ConsultaViewSet, ProductoViewSet
+from pedidos.views import PedidoViewSet
+
+from rest_framework_simplejwt.views import TokenObtainPairView, TokenRefreshView
 
 router = DefaultRouter()
 router.register('productos', ProductoViewSet)
 router.register('consultas', ConsultaViewSet)
+router.register('pedidos', PedidoViewSet, basename='pedidos')
+router.register('direcciones', DireccionEnvioViewSet, basename='direcciones')
 
 urlpatterns = [
     path('admin/', admin.site.urls),
     path('', include('catalogo.urls')),
     path('login/', EntrarView.as_view(), name='entrar'),
+    path('api/token/', TokenObtainPairView.as_view(), name='token_obtain_pair'),
+    path('api/token/refresh/', TokenRefreshView.as_view(), name='token_refresh'),
     path('api/', include(router.urls)),
     path('', include('django.contrib.auth.urls')),
     path('', include('cuentas.urls')),

@@ -7,7 +7,11 @@ from django.views.generic import ListView
 from django.contrib.auth.views import LoginView
 from pedidos.models import LineaPedido
 
+from rest_framework import viewsets
+from rest_framework.permissions import IsAuthenticated
+
 from .forms import RegistroForm
+from .serializers import DireccionEnvioSerializer
 
 
 def registro(request):
@@ -43,3 +47,14 @@ class EntrarView(LoginView):
         if not self.request.POST.get('recordarme'):
             self.request.session.set_expiry(0)
         return respuesta
+
+
+class DireccionEnvioViewSet(viewsets.ModelViewSet):
+    serializer_class = DireccionEnvioSerializer
+    permission_classes = [IsAuthenticated]
+
+    def get_queryset(self):
+        return self.request.user.direcciones.all()
+
+    def perform_create(self, serializer):
+        serializer.save(usuario=self.request.user)
