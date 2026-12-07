@@ -1,5 +1,6 @@
 {% extends 'catalogo/base.html' %}
 {% load static %}
+{% load cache %}
 {% block titulo %}Inicio — CamiDevs{% endblock %}
 
 {% block contenido %}
@@ -91,6 +92,7 @@
             <h2 class="seccion-titulo">Productos</h2>
             <span class="seccion-script">lo último</span>
         </div>
+        {% cache 3600 productos %}
         <div class="productos-grid">
         {% for producto in productos %}
                 {% include 'catalogo/componentes.html#producto_card' %}
@@ -98,6 +100,7 @@
             <p>No hay productos todavía.</p>
         {% endfor %}
         </div>
+        {% endcache %}
     </section>
 
 {% endblock %}

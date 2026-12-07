@@ -9,6 +9,9 @@ from .forms import ContactoForm
 from .models import Categoria, Consulta, Producto
 from .serializers import ConsultaSerializer, ProductoSerializer
 
+from django.utils.decorators import method_decorator
+from django.views.decorators.cache import cache_page
+
 
 class InicioView(ListView):
     queryset = Producto.objects.filter(activo=True)
@@ -85,6 +88,7 @@ class DetalleProductoView(DetailView):
         return respuesta
 
 
+@method_decorator(cache_page(60 * 5), name='list')
 class ProductoViewSet(viewsets.ReadOnlyModelViewSet):
     queryset = (
         Producto.objects.filter(activo=True)

@@ -2,6 +2,9 @@ from django.contrib import admin, messages
 
 from .models import Categoria, Consulta, Etiqueta, Producto, Variante
 
+from django.core.cache import cache
+from django.core.cache.utils import make_template_fragment_key
+
 admin.site.site_header = 'Administración de CamiDevs'
 admin.site.site_title = 'CamiDevs'
 admin.site.index_title = 'Panel de gestión'
@@ -21,6 +24,7 @@ class ProductoAdmin(admin.ModelAdmin):
     @admin.action(description='Ocultar los productos seleccionados')
     def ocultar(self, request, queryset):
         ocultados = queryset.update(activo=False)
+        cache.delete(make_template_fragment_key('productos'))
         self.message_user(request, f'Productos ocultados: {ocultados}.', messages.SUCCESS)
 
 @admin.register(Consulta)
