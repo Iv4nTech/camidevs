@@ -1,0 +1,5 @@
+-r requirements.txt
+gunicorn==27.0.1
+psycopg[c]==3.3.9
+redis==8.2.0
+hiredis==3.5.0

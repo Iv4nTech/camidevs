@@ -1,0 +1,9 @@
+{% extends 'catalogo/base.html' %}
+
+{% block titulo %}Página no encontrada — CamiDevs{% endblock %}
+
+{% block contenido %}
+    <h1>Página no encontrada</h1>
+    <p>La página que buscas no existe o ya no está disponible.</p>
+    <a href="{% url 'catalogo:inicio' %}" class="btn btn-primary">Volver al inicio</a>
+{% endblock %}
